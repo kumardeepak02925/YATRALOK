@@ -1,0 +1,51 @@
+/* Section padding (py-20 lg:py-32 px-4) */
+.safety-section {
+  padding: 5rem 1rem; /* py-20 px-4 */
+  background-color: #1e3742; /* Added dark bg so white text is visible */
+}
+
+@media (min-width: 1024px) {
+  .safety-section {
+    padding-top: 8rem;  /* lg:py-32 */
+    padding-bottom: 8rem;
+  }
+}
+
+/* Grid layout */
+.safety-grid {
+  max-width: 64rem; /* 1024px */
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem; /* gap-16 */
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .safety-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6rem; /* gap-24 */
+  }
+}
+
+/* Headings */
+.safety-content h2 {
+  font-size: 1.875rem; /* text-3xl */
+  font-weight: bold;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+@media (min-width: 640px) {
+  .safety-content h2 {
+    font-size: 2.25rem; /* sm:text-4xl */
+  }
+}
+
+/* Paragraphs */
+.safety-content p {
+  margin-top: 1.5rem; /* mt-6 */
+  font-size: 1.125rem; /* text-lg */
+  color: rgba(255, 255, 255, 0.8); /* text-white/80 */
+  line-height: 1.6;
+}

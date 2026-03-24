@@ -1,0 +1,217 @@
+/* General Styles */
+.core-features {
+  background: linear-gradient(135deg, var(--secondary-900) 0%, var(--secondary-800) 100%);
+  color: var(--dark-text-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.core-features::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    circle at 20% 30%,
+    rgba(14, 165, 233, 0.1) 0%,
+    transparent 50%
+  ),
+  radial-gradient(
+    circle at 80% 70%,
+    rgba(34, 197, 94, 0.1) 0%,
+    transparent 50%
+  );
+  z-index: 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-3xl) var(--space-lg);
+  position: relative;
+  z-index: 1;
+}
+
+.text-center {
+  text-align: center;
+  margin-bottom: var(--space-3xl);
+}
+
+.text-center h2 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  margin-bottom: var(--space-lg);
+  color: var(--dark-text-primary);
+  position: relative;
+}
+
+.text-center h2::after {
+  content: '';
+  position: absolute;
+  bottom: -var(--space-md);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-400), var(--accent-400));
+  border-radius: var(--radius);
+}
+
+.text-center p {
+  font-size: 1.25rem;
+  color: var(--dark-text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* Features Grid */
+.features-grid {
+  display: grid;
+  gap: var(--space-2xl);
+  margin-top: var(--space-3xl);
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+/* Feature Card */
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-2xl);
+  border-radius: var(--radius-xl);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-400), var(--accent-400));
+  transform: scaleX(0);
+  transition: transform var(--transition-normal);
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.feature-card:hover::before {
+  transform: scaleX(1);
+}
+
+.feature-card .icon {
+  color: var(--primary-400);
+  font-size: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background: rgba(14, 165, 233, 0.1);
+  border-radius: var(--radius-xl);
+  margin-bottom: var(--space-md);
+  transition: all var(--transition-normal);
+}
+
+.feature-card:hover .icon {
+  background: rgba(14, 165, 233, 0.2);
+  transform: scale(1.1) rotate(5deg);
+}
+
+.feature-card .icon .material-symbols-outlined {
+  font-size: 3rem;
+}
+
+.feature-card h3 {
+  font-size: 1.5rem;
+  margin: 0;
+  margin-bottom: var(--space-md);
+  font-weight: 700;
+  color: var(--dark-text-primary);
+  line-height: 1.3;
+}
+
+.feature-card p {
+  margin: 0;
+  color: var(--dark-text-secondary);
+  font-size: 1rem;
+  line-height: 1.7;
+  flex: 1;
+}
+
+/* Staggered Animation */
+.feature-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.feature-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.feature-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.feature-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.feature-card:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+.feature-card:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: var(--space-2xl) var(--space-md);
+  }
+  
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+  
+  .feature-card {
+    padding: var(--space-xl);
+  }
+  
+  .feature-card .icon {
+    width: 60px;
+    height: 60px;
+    font-size: 2rem;
+  }
+  
+  .feature-card .icon .material-symbols-outlined {
+    font-size: 2rem;
+  }
+}

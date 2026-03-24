@@ -1,0 +1,102 @@
+/* Container */
+.register {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  background: linear-gradient(to right, #00253c, #00374d, #00253c);
+  min-height: 100vh;
+}
+
+.register-container {
+  background: #ffffff;
+  padding: 40px 24px;
+  border-radius: 16px;
+  box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.15);
+  max-width: 480px;
+  width: 100%;
+}
+
+.register-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 24px;
+  color: #0f2e41;
+}
+
+/* Role Select */
+.role-select {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.role-select select {
+  padding: 12px;
+  margin-top: 8px;
+  border: 1px solid #ccd6dd;
+  border-radius: 8px;
+  outline: none;
+  font-size: 1rem;
+  transition: border 0.3s;
+}
+
+.role-select select:focus {
+  border-color: #1193d4;
+}
+
+/* Form */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.register-form input,
+.register-form select {
+  padding: 12px;
+  border: 1px solid #ccd6dd;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.3s;
+}
+
+.register-form input:focus,
+.register-form select:focus {
+  border-color: #1193d4;
+}
+
+/* Submit Button */
+.btn-submit {
+  background: #1193d4;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-submit:hover {
+  background: #0f82b9;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .register-container {
+    padding: 28px 18px;
+  }
+
+  .register-title {
+    font-size: 1.5rem;
+  }
+
+  .btn-submit {
+    font-size: 0.95rem;
+  }
+}
